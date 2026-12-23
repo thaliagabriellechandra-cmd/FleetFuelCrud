@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FleetFuel | Shipment Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="FleetFuel home">
+        <span class="brand-mark">F</span><span>Fleet<span class="brand-accent">Fuel</span></span>
+      </a>
+      <p class="nav-heading">WORKSPACE</p>
+      <nav class="nav-list">
+        <a class="nav-link" href="#dashboard" data-page="dashboard"><span>▦</span> Dashboard</a>
+        <a class="nav-link" href="#shipments" data-page="shipments"><span>▤</span> Shipments</a>
+        <a class="nav-link" href="#fleet" data-page="fleet"><span>▣</span> Fleet</a>
+        <a class="nav-link" href="#drivers" data-page="drivers"><span>♙</span> Drivers</a>
+        <a class="nav-link" href="#routes" data-page="routes"><span>⌖</span> Routes</a>
+        <a class="nav-link" href="#customers" data-page="customers"><span>▥</span> Customers</a>
+      </nav>
+      <p class="nav-heading nav-heading-spaced">ANALYTICS</p>
+      <nav class="nav-list">
+        <a class="nav-link" href="#fuel-efficiency" data-page="fuel-efficiency"><span>↗</span> Fuel Efficiency</a>
+        <a class="nav-link" href="#reports" data-page="reports"><span>▧</span> Reports</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="avatar">AD</div>
+        <div><strong>Administrator</strong><small>Fleet Manager</small></div>
+        <span class="more">···</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumbs">Workspace <span>/</span> <strong id="breadcrumbCurrent">Dashboard</strong></div>
+        <div class="topbar-right"><span class="live-dot"></span><span class="system-label">System operational</span><div class="mini-avatar">AD</div></div>
+      </header>
+
+      <div class="content">
+        <section class="page-view" id="view-dashboard">
+          <section class="page-heading">
+            <div><p class="eyebrow">OPERATIONS OVERVIEW</p><h1>Dashboard</h1><p class="subtitle">A real-time overview of your shipment operations and fleet activity.</p></div>
+            <button class="button button-primary" id="dashboardAddBtn">＋ New Shipment</button>
+          </section>
+        <section class="stats-grid" aria-label="Shipment summary">
+          <article class="stat-card"><div class="stat-label">Total Shipments <span class="stat-icon icon-blue">▤</span></div><div class="stat-value" id="totalShipments">0</div><div class="stat-note">Records in your shipment list</div></article>
+          <article class="stat-card"><div class="stat-label">Actual Distance <span class="stat-icon icon-purple">⌖</span></div><div class="stat-value" id="totalDistance">0 <small>km</small></div><div class="stat-note">Combined actual distance</div></article>
+          <article class="stat-card"><div class="stat-label">Shipment Revenue <span class="stat-icon icon-green">↗</span></div><div class="stat-value" id="totalRevenue">Rp 0</div><div class="stat-note">Combined shipment revenue</div></article>
+          <article class="stat-card"><div class="stat-label">Avg. Duration <span class="stat-icon icon-orange">◷</span></div><div class="stat-value" id="avgDuration">0 <small>hrs</small></div><div class="stat-note">Average actual duration</div></article>
+        </section>
+          <section class="dashboard-panels">
+            <article class="panel-card"><div class="panel-title"><div><h2>Shipment Activity</h2><p>Shipment records grouped by date</p></div><span class="panel-icon">▥</span></div><div id="activityChart" class="bar-chart"></div></article>
+            <article class="panel-card"><div class="panel-title"><div><h2>Fleet Status</h2><p>Current status across unique trucks</p></div><span class="panel-icon">▣</span></div><div id="fleetStatusSummary" class="status-summary"></div></article>
+          </section>
+        </section>
+
+        <section class="page-view hidden" id="view-shipments">
+          <section class="page-heading">
+            <div><p class="eyebrow">OPERATIONS MANAGEMENT</p><h1>Shipment Management</h1><p class="subtitle">Monitor shipments, track fleet performance, and manage deliveries.</p></div>
+            <button class="button button-primary" id="addShipmentBtn">＋ New Shipment</button>
+          </section>
+        <section class="table-card" id="shipments">
+          <div class="table-heading">
+            <div><h2>All Shipments</h2><p>Manage shipment records and operational details.</p></div>
+            <div class="heading-actions">
+              <button class="button button-secondary" id="exportBtn">↓ Export CSV</button>
+              <button class="button button-primary compact-add" id="addShipmentBtn2">＋ Add</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search ID, customer, truck, driver..." aria-label="Search shipments"></label>
+            <select id="truckStatusFilter" aria-label="Filter by truck status"><option value="">All truck statuses</option><option>Active</option><option>Maintenance</option><option>Inactive</option></select>
+            <select id="shipmentTypeFilter" aria-label="Filter by shipment type"><option value="">All shipment types</option><option>Dry Van</option><option>Refrigerated</option></select>
+            <button class="button button-secondary" id="resetFiltersBtn">Reset</button>
+          </div>
+
+          <div class="table-meta"><span id="resultCount">0 shipments</span><span class="scroll-hint">Scroll horizontally to see all columns →</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th>Shipment ID</th><th>Customer ID</th><th>Customer Name</th><th>Account Status</th>
+                <th>Truck ID</th><th>Unit Number</th><th>Model Year</th><th>Fuel Type</th><th>Truck Status</th>
+                <th>Driver ID</th><th>Driver Name</th><th>Employment Status</th><th>Route ID</th>
+                <th>Origin City</th><th>Destination City</th><th>Typical Distance (km)</th><th>Shipment Date</th>
+                <th>Shipment Type</th><th>Cargo Weight (kg)</th><th>Actual Distance (km)</th>
+                <th>Actual Duration (hrs)</th><th>Shipment Revenue</th><th>Actions</th>
+              </tr></thead>
+              <tbody id="shipmentTableBody"></tbody>
+            </table>
+            <div class="empty-state hidden" id="emptyState"><div class="empty-icon">▤</div><h3>No shipments found</h3><p>Try changing your search or add a new shipment.</p><button class="button button-primary" id="emptyAddBtn">＋ Add Shipment</button></div>
+          </div>
+          <div class="table-footer"><span>Changes are saved to the normalized MySQL database.</span><div class="footer-actions"><button class="button button-secondary button-small" id="clearDataBtn">Clear all data</button></div></div>
+        </section>
+        </section>
+        <section class="page-view hidden" id="view-generic"></section>
+        <footer class="page-footer"><span>FleetFuel Operations Platform</span><span>Shipment Management · CRUD Prototype</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create / Update modal -->
+  <div class="modal-backdrop hidden" id="shipmentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header"><div><p class="eyebrow">SHIPMENT RECORD</p><h2 id="modalTitle">New Shipment</h2><p class="modal-subtitle">Enter the shipment information below.</p></div><button class="icon-button" id="closeModalBtn" aria-label="Close modal">×</button></div>
+      <form id="shipmentForm">
+        <div class="form-grid" id="formFields"></div>
+        <p class="form-error hidden" id="formError" role="alert"></p>
+        <div class="modal-footer"><button type="button" class="button button-secondary" id="cancelModalBtn">Cancel</button><button type="submit" class="button button-primary" id="saveShipmentBtn">Save Shipment</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete confirmation -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-dialog">
+      <div class="confirm-symbol">!</div><h2 id="confirmTitle">Delete shipment?</h2>
+      <p id="confirmText">This action cannot be undone.</p>
+      <div class="modal-footer"><button class="button button-secondary" id="cancelDeleteBtn">Cancel</button><button class="button button-danger" id="confirmDeleteBtn">Delete shipment</button></div>
+    </div>
+  </div>
+  <div class="toast hidden" id="toast" role="status"></div>
+</body>
+</html>
