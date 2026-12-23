@@ -1,10 +1,10 @@
 <?php
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-$host = getenv('DB_HOST') ?: 'localhost';
-$port = (int)(getenv('DB_PORT') ?: 3306);
-$username = getenv('DB_USER') ?: 'root';
-$password = getenv('DB_PASSWORD') ?: '';
-$database = getenv('DB_NAME') ?: 'fleetfuel_db';
+$host = getenv('DB_HOST') ?: (getenv('TIDB_HOST') ?: 'localhost');
+$port = (int)(getenv('DB_PORT') ?: (getenv('TIDB_PORT') ?: 3306));
+$username = getenv('DB_USER') ?: (getenv('TIDB_USER') ?: 'root');
+$password = getenv('DB_PASSWORD') ?: (getenv('TIDB_PASSWORD') ?: '');
+$database = getenv('DB_NAME') ?: (getenv('TIDB_DATABASE') ?: 'fleetfuel_db');
 
 try {
     $conn = new mysqli($host, $username, $password, $database, $port);
